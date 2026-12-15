@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BHS405 Anatomy &amp; Physiology 2026 — Cellular Organization</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    // Configure Tailwind CSS with dynamic accent support and geometric typography
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            body: ['Inter', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            canvasLight: '#F8F9FA',
+            canvasDark: '#121417',
+            surfaceLight: '#FFFFFF',
+            surfaceDark: '#1A1E24',
+            accent: 'var(--cell-accent, #38BDF8)',
+            accentSoft: 'var(--cell-accent-soft, rgba(56, 189, 248, 0.14))',
+            accentBorder: 'var(--cell-accent-border, rgba(56, 189, 248, 0.35))'
+          },
+          borderRadius: {
+            bento: '18px',
+            card: '16px',
+            pill: '9999px'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base design tokens & smooth theme transitions */
+    :root {
+      --cell-accent: #38BDF8;
+      --cell-accent-soft: rgba(56, 189, 248, 0.14);
+      --cell-accent-border: rgba(56, 189, 248, 0.36);
+      --cell-glow: rgba(56, 189, 248, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    /* Subtle organic mesh & node glow animations */
+    @keyframes pulseNode {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.85;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 1;
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -28;
+      }
+    }
+
+    .animate-node-pulse {
+      animation: pulseNode 2.8s ease-in-out infinite;
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .network-thread-active {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 1.4s linear infinite;
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.55);
+    }
+
+    /* Dynamic accent helpers */
+    .bento-card {
+      border-radius: 18px;
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .accent-ring {
+      border-color: var(--cell-accent-border);
+      box-shadow: 0 0 0 1px var(--cell-accent-border), 0 12px 32px -12px var(--cell-glow);
+    }
+
+    .accent-badge {
+      background-color: var(--cell-accent-soft);
+      color: var(--cell-accent);
+      border: 1px solid var(--cell-accent-border);
+    }
+
+    .accent-btn {
+      background-color: var(--cell-accent);
+      color: #090D16;
+    }
+    .accent-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+
+<body class="bg-canvasLight text-slate-900 dark:bg-canvasDark dark:text-slate-100 min-h-screen antialiased selection:bg-sky-400/30">
+  <!-- Toast / Non-blocking Notification Banner -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
+
+  <!-- Top Navigation Shell -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-canvasLight/85 dark:bg-canvasDark/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-[14px] flex items-center justify-center accent-badge shrink-0 font-display font-extrabold text-sm shadow-sm">
+          BHS
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-display font-bold text-base sm:text-lg tracking-tight truncate">
+              BHS405 Anatomy &amp; Physiology 2026
+            </h1>
+            <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-pill text-xs font-semibold accent-badge">
+              Cellular Organization • Nursing Degree
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+            Modular Bento &amp; Organic Network EduGame • Open-Access • Permanent &amp; Free
+          </p>
+        </div>
+      </div>
+
+      <!-- Primary Mode Tabs & Utility Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <nav class="flex items-center bg-slate-200/70 dark:bg-slate-800/80 p-1 rounded-pill" aria-label="Main Views">
+          <button type="button" id="tabPlayBtn" onclick="switchPrimaryTab('play')"
+            class="primary-tab px-3 sm:px-4 py-1.5 rounded-pill text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">
+            EduGame Lab
+          </button>
+          <button type="button" id="tabPortfolioBtn" onclick="switchPrimaryTab('portfolio')"
+            class="primary-tab px-3 sm:px-4 py-1.5 rounded-pill text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            Submission Portfolio
+          </button>
+          <button type="button" id="tabLeaderboardBtn" onclick="switchPrimaryTab('leaderboard')"
+            class="primary-tab px-3 sm:px-4 py-1.5 rounded-pill text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            Leaderboard
+          </button>
+        </nav>
+
+        <!-- Sound Toggle -->
+        <button type="button" id="soundToggleBtn" onclick="toggleSound()" title="Toggle Audio Feedback"
+          class="p-2.5 rounded-pill bg-white dark:bg-surfaceDark border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-500 transition text-xs font-semibold flex items-center gap-1.5">
+          <span id="soundIcon">🔊</span>
+          <span class="hidden lg:inline" id="soundLabel">Audio On</span>
+        </button>
+
+        <!-- Light/Dark Theme Toggle -->
+        <button type="button" id="themeToggleBtn" onclick="toggleTheme()" title="Switch Light / Dark Canvas"
+          class="p-2.5 rounded-pill bg-white dark:bg-surfaceDark border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-500 transition text-xs font-semibold flex items-center gap-1.5">
+          <span id="themeIcon">🌙</span>
+          <span class="hidden lg:inline" id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Container -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-6">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: INTERACTIVE EDUGAME LAB (BENTO GRID + ORGANIC NETWORK MAP)    -->
+    <!-- ===================================================================== -->
+    <section id="viewPlay" class="space-y-6">
+
+      <!-- Top Status & Objectives Bento Strip -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Player & Unlimited Lives Bento Card -->
+        <div class="lg:col-span-5 bento-card accent-ring bg-surfaceLight dark:bg-surfaceDark p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-pill text-xs font-semibold accent-badge mb-2">
+                <span class="w-2 h-2 rounded-full bg-current animate-pulse"></span>
+                Active Cell Module: <span id="activeCellShortName">Nucleus &amp; Genome</span>
+              </span>
+              <h2 class="font-display font-bold text-lg sm:text-xl leading-snug">
+                Cellular Organization Mastery Quest
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                40 Nursing-grade questions across 5 interconnected cell modules.
+              </p>
+            </div>
+            <!-- Unlimited Lives Pill -->
+            <div class="shrink-0 px-3 py-2 rounded-[14px] bg-emerald-500/15 border border-emerald-500/40 text-emerald-600 dark:text-emerald-300 text-center">
+              <div class="text-base sm:text-lg font-extrabold leading-none">∞ Lives</div>
+              <div class="text-[10px] font-semibold uppercase tracking-wider mt-1">Unlimited</div>
+            </div>
+          </div>
+
+          <!-- Live Score, Mastery & Streak Metrics -->
+          <div class="grid grid-cols-4 gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800">
+            <div class="p-2.5 rounded-[14px] bg-slate-100/90 dark:bg-slate-800/70">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Score</div>
+              <div id="statScore" class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">0</div>
+            </div>
+            <div class="p-2.5 rounded-[14px] bg-slate-100/90 dark:bg-slate-800/70">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Solved</div>
+              <div id="statSolved" class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">0/40</div>
+            </div>
+            <div class="p-2.5 rounded-[14px] bg-slate-100/90 dark:bg-slate-800/70">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Accuracy</div>
+              <div id="statAccuracy" class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">0%</div>
+            </div>
+            <div class="p-2.5 rounded-[14px] bg-slate-100/90 dark:bg-slate-800/70">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Streak</div>
+              <div id="statStreak" class="font-display font-bold text-base sm:text-lg" style="color: var(--cell-accent)">0🔥</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Learning Objectives, Measurable Goals & Rules Bento Card -->
+        <div class="lg:col-span-7 bento-card bg-surfaceLight dark:bg-surfaceDark border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-pill text-xs font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30">
+                Syllabus Alignment: BHS405
+              </span>
+              <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                25 MCQ • 8 True/False • 7 Interactive Matching
+              </span>
+            </div>
+            <button type="button" onclick="openRulesModal()" class="text-xs font-semibold underline underline-offset-4 hover:opacity-80" style="color: var(--cell-accent)">
+              View Full Rules &amp; Objectives →
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="p-3 rounded-[14px] bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+              <div class="font-display font-bold text-slate-900 dark:text-white mb-1">1. Learning Objective</div>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                Correlate organelle architecture, membrane transport, and bioenergetics with nursing clinical signs.
+              </p>
+            </div>
+            <div class="p-3 rounded-[14px] bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+              <div class="font-display font-bold text-slate-900 dark:text-white mb-1">2. Measurable Goal</div>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                Complete all 40 questions (≥80% accuracy target) and unlock all 5 cellular ecosystem badges.
+              </p>
+            </div>
+            <div class="p-3 rounded-[14px] bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+              <div class="font-display font-bold text-slate-900 dark:text-white mb-1">3. Core Game Rules</div>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                Unlimited lives (∞), no timers or lockouts, and detailed physiology rationales after every response.
+              </p>
+            </div>
+          </div>
+
+          <!-- Overall Progress Bar -->
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <span class="text-slate-600 dark:text-slate-300">Overall Cellular Mastery Progress</span>
+              <span id="overallProgressLabel" style="color: var(--cell-accent)">0 / 40 Completed (0%)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-pill bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div id="overallProgressBar" class="h-full rounded-pill transition-all duration-500" style="width: 0%; background-color: var(--cell-accent);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORGANIC NETWORK & CELLULAR WORKSPACE MAP (Node-Based Spatial Visualization) -->
+      <div class="bento-card bg-[#0E1116] text-slate-100 border border-slate-800/90 p-4 sm:p-6 relative overflow-hidden shadow-xl">
+        <!-- Subtle Organic Background Grid -->
+        <div class="absolute inset-0 opacity-20 pointer-events-none"
+          style="background-image: radial-gradient(circle at 1px 1px, rgba(148,163,184,0.35) 1px, transparent 0); background-size: 24px 24px;">
+        </div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-pill text-xs font-semibold bg-white/10 text-slate-200 border border-white/15">
+              🕸️ Organic Network Map • Living Cellular Ecosystem
+            </span>
+            <h3 class="font-display font-bold text-lg sm:text-xl mt-2">
+              Select a Cell Module Node to Shift Workspace Accent &amp; Load Questions
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Replaces static hierarchies with interconnected functional nodes—click any glowing node below.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" onclick="startFullSequence()" class="px-4 py-2 rounded-pill text-xs font-bold accent-btn transition shadow-md">
+              ▶ Play Sequential (Q1 → Q40)
+            </button>
+            <button type="button" onclick="resetGameSession()" class="px-3.5 py-2 rounded-pill text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+              ↻ Reset Session
+            </button>
+          </div>
+        </div>
+
+        <!-- SVG Connecting Threads + Interactive Node Cards -->
+        <div class="relative z-10">
+          <!-- Decorative SVG organic network threads on desktop -->
+          <svg class="hidden lg:block w-full h-10 mb-1 pointer-events-none" viewBox="0 0 1200 40" preserveAspectRatio="none">
+            <path d="M 120 20 Q 360 4 600 20 T 1080 20" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="2" class="network-thread-active" />
+            <circle cx="120" cy="20" r="4" fill="#38BDF8" />
+            <circle cx="360" cy="20" r="4" fill="#34D399" />
+            <circle cx="600" cy="20" r="4" fill="#FBBF24" />
+            <circle cx="840" cy="20" r="4" fill="#C084FC" />
+            <circle cx="1080" cy="20" r="4" fill="#FB7185" />
+          </svg>
+
+          <div id="cellNetworkNodes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN INTERACTIVE WORKSPACE: LEFT QUESTION ARENA (8 COLS) + RIGHT CELL LAB & INSPECTOR (4 COLS) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- QUESTION ARENA BENTO CARD -->
+        <div class="lg:col-span-8 bento-card accent-ring bg-surfaceLight dark:bg-surfaceDark p-4 sm:p-6 space-y-5">
+          <!-- Question Header & Format Badges -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="qNumberBadge" class="px-3 py-1 rounded-pill text-xs font-extrabold accent-badge">
+                Question 1 of 40
+              </span>
+              <span id="qFormatBadge" class="px-3 py-1 rounded-pill text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+                Multiple Choice
+              </span>
+              <span id="qHotsBadge" class="px-3 py-1 rounded-pill text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                HOTS: Analysis
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="prevQuestion()" class="px-3 py-1.5 rounded-pill text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                ← Prev
+              </button>
+              <button type="button" onclick="nextQuestion()" class="px-3 py-1.5 rounded-pill text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                Next →
+              </button>
+            </div>
+          </div>
+
+          <!-- Question Prompt & Clinical Context -->
+          <div class="space-y-2">
+            <div id="qClinicalTag" class="text-xs font-semibold uppercase tracking-wider" style="color: var(--cell-accent)">
+              Module Focus • Nursing Physiology
+            </div>
+            <h3 id="qPromptText" class="font-display font-bold text-lg sm:text-xl leading-relaxed text-slate-900 dark:text-white">
+              Loading question...
+            </h3>
+            <p id="qSubHint" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Select an option or match pairs below. Unlimited attempts are available—learning is prioritized over penalties.
+            </p>
+          </div>
+
+          <!-- Dynamic Interactive Answer Area (MCQ, True/False, or Matching) -->
+          <div id="qInteractionArea" class="space-y-3 pt-1">
+            <!-- Rendered by JS based on question type -->
+          </div>
+
+          <!-- Action Bar: Submit / Check / Try Again / Save to Leaderboard -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200/80 dark:border-slate-800">
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" id="submitAnswerBtn" onclick="evaluateCurrentQuestion()"
+                class="px-5 py-2.5 rounded-pill text-sm font-bold accent-btn transition shadow-sm">
+                Check Answer
+              </button>
+              <button type="button" id="retryQuestionBtn" onclick="retryCurrentQuestion()"
+                class="hidden px-4 py-2.5 rounded-pill text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition">
+                Try Again (∞ Lives)
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" id="nextAfterAnswerBtn" onclick="nextQuestion()"
+                class="px-4 py-2.5 rounded-pill text-sm font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition">
+                Continue →
+              </button>
+            </div>
+          </div>
+
+          <!-- Detailed Rationale & Nursing Correlation Box -->
+          <div id="rationalePanel" class="hidden rounded-[16px] p-4 sm:p-5 border transition-all">
+            <div class="flex items-start gap-3">
+              <div id="rationaleIcon" class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">
+                ✓
+              </div>
+              <div class="space-y-1.5 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 id="rationaleTitle" class="font-display font-bold text-sm sm:text-base">
+                    Physiology &amp; Nursing Rationale
+                  </h4>
+                  <span id="rationalePoints" class="text-xs font-bold px-2.5 py-0.5 rounded-pill bg-white/60 dark:bg-black/30">
+                    +25 pts
+                  </span>
+                </div>
+                <p id="rationaleCorrectAnswer" class="text-xs sm:text-sm font-semibold"></p>
+                <p id="rationaleExplanation" class="text-xs sm:text-sm leading-relaxed opacity-95"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question Navigator Strip (All 40 Questions Quick Jump) -->
+          <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800/80">
+            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-2">
+              <span class="font-semibold">All 40 Questions Quick Navigator (Green = Mastered, Amber = Attempted)</span>
+              <span id="currentCellFilterLabel" class="font-semibold" style="color: var(--cell-accent)">Showing All Modules</span>
+            </div>
+            <div id="questionPalette" class="grid grid-cols-8 sm:grid-cols-10 md:grid-cols-20 gap-1.5">
+              <!-- 40 buttons injected via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR: INTERACTIVE CELL LAB SVG INSPECTOR + SESSION LEADERBOARD WIDGET -->
+        <div class="lg:col-span-4 space-y-6">
+
+          <!-- Multi-Sensory Cell Lab & Organelle Inspector Bento Card -->
+          <div class="bento-card bg-surfaceLight dark:bg-surfaceDark border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--cell-accent)">
+                  Visual &amp; Multi-Sensory Lab
+                </span>
+                <h3 class="font-display font-bold text-base sm:text-lg">
+                  Interactive Cell Lab Inspector
+                </h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-pill text-[11px] font-semibold accent-badge">
+                Tap Organelles
+              </span>
+            </div>
+
+            <!-- Interactive SVG Eukaryotic Cell Diagram -->
+            <div class="relative rounded-[16px] bg-[#0B0E14] border border-slate-800 p-3 overflow-hidden">
+              <svg id="cellLabSvg" viewBox="0 0 360 240" class="w-full h-auto select-none">
+                <!-- Plasma Membrane (Phospholipid Bilayer Ring) -->
+                <ellipse cx="180" cy="120" rx="164" ry="104" fill="rgba(30, 41, 59, 0.55)" stroke="#64748B" stroke-width="3" stroke-dasharray="6 3" />
+                <text x="180" y="26" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-weight="600">Plasma Membrane (Selective Barrier &amp; Transport)</text>
+
+                <!-- 1. Nucleus Node (Top Left) -->
+                <g class="cursor-pointer transition-transform hover:scale-105" onclick="selectCellModule('nucleus')">
+                  <circle cx="115" cy="95" r="34" fill="rgba(56, 189, 248, 0.22)" stroke="#38BDF8" stroke-width="2.5" />
+                  <circle cx="115" cy="95" r="12" fill="rgba(56, 189, 248, 0.5)" stroke="#BAE6FD" stroke-width="1.5" />
+                  <text x="115" y="140" text-anchor="middle" fill="#7DD3FC" font-size="9.5" font-weight="700">Nucleus</text>
+                </g>
+
+                <!-- 2. Ribosomes / Rough ER Node (Top Right) -->
+                <g class="cursor-pointer transition-transform hover:scale-105" onclick="selectCellModule('ribosomes')">
+                  <path d="M 210 66 Q 245 56 262 78 Q 275 96 244 106 Q 212 110 210 86 Z" fill="rgba(52, 211, 153, 0.22)" stroke="#34D399" stroke-width="2.2" />
+                  <circle cx="222" cy="75" r="3" fill="#6EE7B7" />
+                  <circle cx="236" cy="70" r="3" fill="#6EE7B7" />
+                  <circle cx="250" cy="80" r="3" fill="#6EE7B7" />
+                  <circle cx="230" cy="94" r="3" fill="#6EE7B7" />
+                  <text x="242" y="120" text-anchor="middle" fill="#6EE7B7" font-size="9.5" font-weight="700">Ribosomes &amp; RER</text>
+                </g>
+
+                <!-- 3. Golgi & Trafficking Node (Bottom Left) -->
+                <g class="cursor-pointer transition-transform hover:scale-105" onclick="selectCellModule('golgi')">
+                  <path d="M 78 164 Q 108 154 134 164" fill="none" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round" />
+                  <path d="M 82 173 Q 108 164 130 173" fill="none" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round" />
+                  <path d="M 86 182 Q 108 174 126 182" fill="none" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round" />
+                  <text x="106" y="198" text-anchor="middle" fill="#FDE68A" font-size="9.5" font-weight="700">Golgi &amp; ER</text>
+                </g>
+
+                <!-- 4. Mitochondria Node (Bottom Center-Right) -->
+                <g class="cursor-pointer transition-transform hover:scale-105" onclick="selectCellModule('mitochondria')">
+                  <ellipse cx="195" cy="168" rx="34" ry="17" fill="rgba(192, 132, 252, 0.24)" stroke="#C084FC" stroke-width="2.3" />
+                  <path d="M 172 168 L 180 158 L 188 178 L 196 158 L 204 178 L 212 162 L 218 168" fill="none" stroke="#E9D5FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="195" y="198" text-anchor="middle" fill="#E9D5FF" font-size="9.5" font-weight="700">Mitochondria</text>
+                </g>
+
+                <!-- 5. Lysosomes, Peroxisomes & Cytoskeleton Node (Far Right) -->
+                <g class="cursor-pointer transition-transform hover:scale-105" onclick="selectCellModule('lysosomes')">
+                  <circle cx="275" cy="156" r="16" fill="rgba(251, 113, 133, 0.25)" stroke="#FB7185" stroke-width="2.2" />
+                  <line x1="252" y1="138" x2="298" y2="176" stroke="#FDA4AF" stroke-width="1.4" stroke-dasharray="3 2" />
+                  <text x="275" y="186" text-anchor="middle" fill="#FDA4AF" font-size="9" font-weight="700">Lysosome &amp; Cyto</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Selected Organelle Clinical Briefing -->
+            <div id="organelleBriefing" class="p-3.5 rounded-[14px] bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span id="inspectorTitle" class="font-display font-bold text-sm" style="color: var(--cell-accent)">
+                  Nucleus &amp; Genetic Control
+                </span>
+                <button type="button" onclick="jumpToCurrentCellModule()" class="text-xs font-bold underline underline-offset-2" style="color: var(--cell-accent)">
+                  Practice Module →
+                </button>
+              </div>
+              <p id="inspectorDesc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Houses genomic DNA, directs mRNA transcription, and coordinates cellular division. In nursing care, nuclear abnormalities or targeted antineoplastic agents directly alter cell turnover.
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick Save Score to Persistent Leaderboard Card -->
+          <div class="bento-card bg-surfaceLight dark:bg-surfaceDark border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display font-bold text-base">Save Progress to Leaderboard</h3>
+              <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">localStorage Active</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Record your nursing quiz score locally. Your entry persists even after refreshing or closing the browser.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="playerNameInput" maxlength="40" placeholder="Enter student name or ID..."
+                class="flex-1 px-3.5 py-2 rounded-[12px] text-xs sm:text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2"
+                style="--tw-ring-color: var(--cell-accent);" />
+              <button type="button" onclick="saveScoreToLeaderboard()"
+                class="px-4 py-2 rounded-[12px] text-xs sm:text-sm font-bold accent-btn transition shrink-0">
+                Record Score
+              </button>
+            </div>
+            <div id="miniLeaderboardPreview" class="space-y-1.5 pt-1">
+              <!-- Top 3 entries rendered via JS -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: COMPLETE SUBMISSION PORTFOLIO                                 -->
+    <!-- ===================================================================== -->
+    <section id="viewPortfolio" class="hidden space-y-6">
+
+      <!-- Portfolio Banner & Quick Sub-Navigation -->
+      <div class="bento-card accent-ring bg-surfaceLight dark:bg-surfaceDark p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center px-3 py-1 rounded-pill text-xs font-bold accent-badge mb-2">
+              Official Submission Portfolio • BHS405 Anatomy &amp; Physiology (2026)
+            </span>
+            <h2 class="font-display font-bold text-xl sm:text-2xl">
+              Degree in Nursing — Cellular Organization EduGame Documentation
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              Includes Aims &amp; Learning Outcomes, Step-by-Step User Guide, Verified User Testing Results, Full 40-Question Bank with Rationales, and Individual Contribution Table.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="#sec-aims" class="px-3 py-1.5 rounded-pill text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:opacity-80 transition">1. Aims &amp; LO</a>
+            <a href="#sec-guide" class="px-3 py-1.5 rounded-pill text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:opacity-80 transition">2. User Guide</a>
+            <a href="#sec-testing" class="px-3 py-1.5 rounded-pill text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:opacity-80 transition">3. User Testing</a>
+            <a href="#sec-qbank" class="px-3 py-1.5 rounded-pill text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:opacity-80 transition">4. 40 Q-Bank</a>
+            <a href="#sec-tasks" class="px-3 py-1.5 rounded-pill text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:opacity-80 transition">5. Contributions</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. AIMS AND LEARNING OUTCOMES -->
+      <div id="sec-aims" class="bento-card bg-surfaceLight dark:bg-surfaceDark border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold accent-badge">1</span>
+          <h3 class="font-display font-bold text-lg sm:text-xl">Aims and Learning Outcomes</h3>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <strong>Course Aim:</strong> Equip Degree in Nursing students with an interactive, zero-barrier, permanently accessible digital learning environment that bridges foundational cellular organization (organelles, membrane transport, bioenergetics, cytoskeleton, and homeostasis) with clinical nursing judgment in <em>BHS405 Anatomy &amp; Physiology</em>.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+          <div class="p-4 rounded-[14px] bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+            <div class="font-display font-bold mb-1" style="color: var(--cell-accent)">LO1: Structural-Functional Mapping</div>
+            <p class="text-slate-600 dark:text-slate-300">Identify eukaryotic organelles and membrane specializations and explain how their morphology supports specialized physiological roles.</p>
+          </div>
+          <div class="p-4 rounded-[14px] bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+            <div class="font-display font-bold mb-1" style="color: var(--cell-accent)">LO2: Transport &amp; Fluid Balance</div>
+            <p class="text-slate-600 dark:text-slate-300">Differentiate passive diffusion, facilitated transport, osmosis, and active pumps (e.g., Na⁺/K⁺-ATPase) in fluid and electrolyte nursing care.</p>
+          </div>
+          <div class="p-4 rounded-[14px] bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+            <div class="font-display font-bold mb-1" style="color: var(--cell-accent)">LO3: Protein Synthesis &amp; Trafficking</div>
+            <p class="text-slate-600 dark:text-slate-300">Trace genetic information flow from nuclear DNA through transcription, ribosomal translation, rough ER folding, and Golgi sorting.</p>
+          </div>
+          <div class="p-4 rounded-[14px] bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+            <div class="font-display font-bold mb-1" style="color: var(--cell-accent)">LO4: Bioenergetics &amp; Hypoxia</div>
+            <p class="text-slate-600 dark:text-slate-300">Analyze mitochondrial ATP production and predict cellular injury mechanisms when oxygen delivery or metabolic cofactors are impaired.</p>
+          </div>
+          <div class="p-4 rounded-[14px] bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+            <div class="font-display font-bold mb-1" style="color: var(--cell-accent)">LO5: Degradation &amp; Cytoskeleton</div>
+            <p class="text-slate-600 dark:text-slate-300">Evaluate lysosomal/peroxisomal detoxification and cytoskeletal dynamics (microtubules, microfilaments, intermediate filaments) in disease.</p>
+          </div>
+          <div class="p-4 rounded-[14px] bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+            <div class="font-display font-bold mb-1" style="color: var(--cell-accent)">LO6: Clinical Nursing Synthesis</div>
+            <p class="text-slate-600 dark:text-slate-300">Apply Higher-Order Thinking Skills (analysis, synthesis, evaluation) to interpret pathophysiology and patient monitoring cues.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. STEP-BY-STEP USER GUIDE -->
+      <div id="sec-guide" class="bento-card bg-surfaceLight dark:bg-surfaceDark border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold accent-badge">2</span>
+          <h3 class="font-display font-bold text-lg sm:text-xl">Step-by-Step User Guide (How to Play)</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-[14px] bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 space-y-1.5">
+            <div class="font-display font-bold text-base">Step 1: Instant Access</div>
+            <p class="text-slate-600 dark:text-slate-300">Open the standalone HTML application in any modern browser (desktop, tablet, or mobile). No account registration, login, or subscription is required, and access never expires.</p>
+          </div>
+          <div class="p-4 rounded-[14px] bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 space-y-1.5">
+            <div class="font-display font-bold text-base">Step 2: Explore Cell Nodes</div>
+            <p class="text-slate-600 dark:text-slate-300">Click any of the 5 glowing nodes on the <strong>Organic Network Map</strong> or tap organelles inside the <strong>Interactive Cell Lab Inspector</strong>. Notice how the UI accent color adapts dynamically to each cellular workspace.</p>
+          </div>
+          <div class="p-4 rounded-[14px] bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 space-y-1.5">
+            <div class="font-display font-bold text-base">Step 3: Answer &amp; Learn</div>
+            <p class="text-slate-600 dark:text-slate-300">Complete 25 Multiple-Choice, 8 True/False, and 7 interactive Matching challenges. You have <strong>Unlimited Lives (∞)</strong>—click <em>Try Again</em> anytime and read the detailed nursing rationale after submitting.</p>
+          </div>
+          <div class="p-4 rounded-[14px] bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 space-y-1.5">
+            <div class="font-display font-bold text-base">Step 4: Save to Leaderboard</div>
+            <p class="text-slate-600 dark:text-slate-300">Enter your name or student ID and click <strong>Record Score</strong> to store your score, accuracy, and completion progress in browser <code>localStorage</code> for ongoing revision tracking.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. FEEDBACK / USER TESTING RESULTS -->
+      <div id="sec-testing" class="bento-card bg-surfaceLight dark:bg-surfaceDark border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold accent-badge">3</span>
+            <h3 class="font-display font-bold text-lg sm:text-xl">Feedback &amp; User Testing Results</h3>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span class="px-3 py-1 rounded-pill bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+              Mean Usability: <span id="avgUsabilityScore">5.0 / 5</span>
+            </span>
+            <span class="px-3 py-1 rounded-pill bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30">
+              Mean Clarity: <span id="avgClarityScore">5.0 / 5</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Responsive User Testing Table -->
+        <div class="overflow-x-auto rounded-[14px] border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 font-display">
+                <th class="p-3.5 font-bold">Tester</th>
+                <th class="p-3.5 font-bold">Usability</th>
+                <th class="p-3.5 font-bold">Educational Clarity</th>
+                <th class="p-3.5 font-bold">Observed Comments / Improvements</th>
+                <th class="p-3.5 font-bold">Action</th>
+              </tr>
+            </thead>
+            <tbody id="userTestingTableBody" class="divide-y divide-slate-200 dark:divide-slate-800">
+              <!-- Populated dynamically including the 4 verified records + any new tester submissions -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive New Tester Feedback Form -->
+        <div class="p-4 rounded-[14px] bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 space-y-3">
+          <h4 class="font-display font-bold text-sm sm:text-base">Add New User Testing Entry (Live Evaluation Log)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <input type="text" id="testerNameInput" placeholder="Tester Name (Student ID)"
+              class="px-3 py-2 rounded-[10px] text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+            <select id="testerUsabilityInput" class="px-3 py-2 rounded-[10px] text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <option value="5/5">Usability: 5/5</option>
+              <option value="4/5">Usability: 4/5</option>
+              <option value="3/5">Usability: 3/5</option>
+            </select>
+            <select id="testerClarityInput" class="px-3 py-2 rounded-[10px] text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <option value="5/5">Educational Clarity: 5/5</option>
+              <option value="4/5">Educational Clarity: 4/5</option>
+              <option value="3/5">Educational Clarity: 3/5</option>
+            </select>
+            <button type="button" onclick="addUserTestingRecord()" class="px-4 py-2 rounded-[10px] text-xs sm:text-sm font-bold accent-btn transition">
+              + Append Test Record
+            </button>
+          </div>
+          <input type="text" id="testerCommentInput" placeholder="Observed comments or suggested improvements..."
+            class="w-full px-3 py-2 rounded-[10px] text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+        </div>
+      </div>
+
+      <!-- 4. COMPLETE 40-QUESTION BANK VIEWER -->
+      <div id="sec-qbank" class="bento-card bg-surfaceLight dark:bg-surfaceDark border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold accent-badge">4</span>
+            <h3 class="font-display font-bold text-lg sm:text-xl">Complete 40-Question Bank, Answers &amp; Rationales</h3>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <select id="qBankFormatFilter" onchange="renderQuestionBankList()"
+              class="px-3 py-1.5 rounded-pill text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <option value="ALL">All Formats (40)</option>
+              <option value="MCQ">Multiple Choice (25)</option>
+              <option value="TF">True / False (8)</option>
+              <option value="MATCH">Matching (7)</option>
+            </select>
+            <input type="text" id="qBankSearchInput" oninput="renderQuestionBankList()" placeholder="Search organelle, rationale, or nursing term..."
+              class="px-3.5 py-1.5 rounded-pill text-xs bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 w-56 sm:w-64" />
+          </div>
+        </div>
+        <div id="questionBankContainer" class="space-y-3 max-h-[620px] overflow-y-auto pr-1">
+          <!-- Populated dynamically with all 40 questions, answers, and rationales -->
+        </div>
+      </div>
+
+      <!-- 5. TASK DISTRIBUTION AND INDIVIDUAL CONTRIBUTION TABLE -->
+      <div id="sec-tasks" class="bento-card bg-surfaceLight dark:bg-surfaceDark border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold accent-badge">5</span>
+            <h3 class="font-display font-bold text-lg sm:text-xl">Task Distribution &amp; Individual Contribution Table</h3>
+          </div>
+          <span class="px-3 py-1 rounded-pill text-xs font-bold accent-badge">
+            Total Contribution: 99.99% (33.33% × 3 Equal Group Members)
+          </span>
+        </div>
+
+        <div class="overflow-x-auto rounded-[14px] border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 font-display">
+                <th class="p-3.5 font-bold">Student Name &amp; ID</th>
+                <th class="p-3.5 font-bold">Assigned Tasks</th>
+                <th class="p-3.5 font-bold">Tasks Completed</th>
+                <th class="p-3.5 font-bold">Contribution (%)</th>
+                <th class="p-3.5 font-bold">Verification</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                <td class="p-3.5 font-semibold text-slate-900 dark:text-white">
+                  Noornina Shakina Binti Mohd Yaman <span class="block text-xs font-normal text-slate-500">(2026861034)</span>
+                </td>
+                <td class="p-3.5 text-slate-600 dark:text-slate-300">
+                  Game Design, User Interface/User Experience, 3D Cells Lab &amp; Game Map Development
+                </td>
+                <td class="p-3.5 text-slate-600 dark:text-slate-300">
+                  Designed and built the interactive Game Map, 3D Cell Lab environment, User Interface/User Experience, and badge progression system, including navigation.
+                </td>
+                <td class="p-3.5 font-display font-extrabold" style="color: var(--cell-accent)">
+                  33.33%
+                </td>
+                <td class="p-3.5">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-pill text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                    ✓ Verified
+                  </span>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                <td class="p-3.5 font-semibold text-slate-900 dark:text-white">
+                  Nur Natasha Munira Binti Aminuddin <span class="block text-xs font-normal text-slate-500">(2026843436)</span>
+                </td>
+                <td class="p-3.5 text-slate-600 dark:text-slate-300">
+                  Full 40-Question Bank, Rationales &amp; Learning Objectives
+                </td>
+                <td class="p-3.5 text-slate-600 dark:text-slate-300">
+                  Created the full 40 question bank with detailed rationales and learning objectives.
+                </td>
+                <td class="p-3.5 font-display font-extrabold" style="color: var(--cell-accent)">
+                  33.33%
+                </td>
+                <td class="p-3.5">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-pill text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                    ✓ Verified
+                  </span>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                <td class="p-3.5 font-semibold text-slate-900 dark:text-white">
+                  Nurhanum Binti Ahmad Sabri <span class="block text-xs font-normal text-slate-500">(2026877708)</span>
+                </td>
+                <td class="p-3.5 text-slate-600 dark:text-slate-300">
+                  Project Documentation, User Guide, User Testing &amp; Feedback Analysis
+                </td>
+                <td class="p-3.5 text-slate-600 dark:text-slate-300">
+                  Compiled the official project documentations, wrote the How to Play user guide, and conducted user testing and feedback analysis.
+                </td>
+                <td class="p-3.5 font-display font-extrabold" style="color: var(--cell-accent)">
+                  33.33%
+                </td>
+                <td class="p-3.5">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-pill text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                    ✓ Verified
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: PERSISTENT LOCALSTORAGE LEADERBOARD & BADGES                 -->
+    <!-- ===================================================================== -->
+    <section id="viewLeaderboard" class="hidden space-y-6">
+      <div class="bento-card accent-ring bg-surfaceLight dark:bg-surfaceDark p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <div>
+            <span class="inline-flex items-center px-3 py-1 rounded-pill text-xs font-bold accent-badge mb-2">
+              🏆 Persistent LocalStorage Leaderboard
+            </span>
+            <h2 class="font-display font-bold text-xl sm:text-2xl">
+              BHS405 Cellular Organization Hall of Mastery
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              Scores are stored locally in your browser via <code>localStorage</code> and persist across page reloads and browser restarts.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="switchPrimaryTab('play')" class="px-4 py-2 rounded-pill text-xs font-bold accent-btn transition">
+              ← Back to EduGame
+            </button>
+            <button type="button" onclick="clearLeaderboardConfirm()" class="px-3.5 py-2 rounded-pill text-xs font-semibold bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30 hover:bg-rose-500/25 transition">
+              Clear Records
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-[14px] border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 font-display">
+                <th class="p-3.5 font-bold">Rank</th>
+                <th class="p-3.5 font-bold">Student / Player</th>
+                <th class="p-3.5 font-bold">Score</th>
+                <th class="p-3.5 font-bold">Solved</th>
+                <th class="p-3.5 font-bold">Accuracy</th>
+                <th class="p-3.5 font-bold">Date Recorded</th>
+              </tr>
+            </thead>
+            <tbody id="fullLeaderboardBody" class="divide-y divide-slate-200 dark:divide-slate-800">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rules & Learning Objectives Modal -->
+  <div id="rulesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+    <div class="bento-card bg-surfaceLight dark:bg-surfaceDark border border-slate-200 dark:border-slate-700 max-w-2xl w-full p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg sm:text-xl">BHS405 Game Rules, Objectives &amp; Measurable Goals</h3>
+        <button type="button" onclick="closeRulesModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 font-bold">✕</button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p><strong class="text-slate-900 dark:text-white">1. Open, Free &amp; Permanent Access:</strong> Designed specifically for Degree in Nursing students studying BHS405 Anatomy &amp; Physiology (Cellular Organization). No sign-up, fees, or expiration date.</p>
+        <p><strong class="text-slate-900 dark:text-white">2. Question Structure (40 Questions Total):</strong> Includes <strong>25 compulsory Multiple-Choice Questions</strong>, <strong>8 True/False Questions</strong>, and <strong>7 Interactive Matching Challenges</strong> covering HOTS (Analysis, Synthesis, Evaluation).</p>
+        <p><strong class="text-slate-900 dark:text-white">3. Unlimited Lives (∞) &amp; Zero Lockouts:</strong> You never lose a life or get locked out. If you miss a question, review the physiology rationale or click <em>Try Again</em> to reinforce active recall.</p>
+        <p><strong class="text-slate-900 dark:text-white">4. Measurable Mastery Goals:</strong> Complete all 40 items across the 5 interconnected cell modules, achieve ≥80% accuracy for clinical readiness, and log your score on the persistent leaderboard.</p>
+      </div>
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="closeRulesModal()" class="px-5 py-2 rounded-pill text-xs sm:text-sm font-bold accent-btn">
+          Got It, Let's Play
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- COMPLETE JAVASCRIPT APPLICATION LOGIC & 40-QUESTION NURSING BANK     -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. CELLULAR MODULES & DYNAMIC ACCENT COLOR SYSTEM
+    // -----------------------------------------------------------------------
+    const CELL_MODULES = [
+      {
+        id: 'nucleus',
+        name: 'Nucleus & Genome',
+        shortName: 'Nucleus & Genome',
+        organelle: 'Nucleus, Chromatin & Nucleolus',
+        accent: '#38BDF8', // Soft Sky Blue
+        soft: 'rgba(56, 189, 248, 0.16)',
+        border: 'rgba(56, 189, 248, 0.42)',
+        glow: 'rgba(56, 189, 248, 0.35)',
+        badge: '🧬 Genome Steward',
+        desc: 'Houses genomic DNA, directs mRNA transcription, and coordinates cellular division. In nursing care, nuclear abnormalities or targeted antineoplastic agents directly alter cell turnover.'
+      },
+      {
+        id: 'ribosomes',
+        name: 'Ribosomes & Transport',
+        shortName: 'Ribosomes & Transport',
+        organelle: 'Ribosomes, Rough ER & Membrane Channels',
+        accent: '#34D399', // Mint Emerald
+        soft: 'rgba(52, 211, 153, 0.16)',
+        border: 'rgba(52, 211, 153, 0.42)',
+        glow: 'rgba(52, 211, 153, 0.35)',
+        badge: '🔬 Synthesis & Flux Hub',
+        desc: 'Translates mRNA codons into polypeptides and governs selective solute movement across lipid bilayers. Critical to nursing understanding of electrolyte gradients, albumin production, and edema.'
+      },
+      {
+        id: 'golgi',
+        name: 'ER & Golgi Trafficking',
+        shortName: 'ER & Golgi Trafficking',
+        organelle: 'Smooth/Rough ER, Golgi Apparatus & Secretory Vesicles',
+        accent: '#FBBF24', // Warm Amber
+        soft: 'rgba(251, 191, 36, 0.16)',
+        border: 'rgba(251, 191, 36, 0.42)',
+        glow: 'rgba(251, 191, 36, 0.35)',
+        badge: '📦 Sorting & Secretion Node',
+        desc: 'Modifies, packages, and routes proteins and lipids to plasma membranes, lysosomes, or extracellular secretion (such as hormones, mucus, and clotting factors).'
+      },
+      {
+        id: 'mitochondria',
+        name: 'Mitochondria & Energy',
+        shortName: 'Mitochondria & Energy',
+        organelle: 'Mitochondrial Cristae, Matrix & ATP Synthase',
+        accent: '#C084FC', // Soft Violet
+        soft: 'rgba(192, 132, 252, 0.16)',
+        border: 'rgba(192, 132, 252, 0.42)',
+        glow: 'rgba(192, 132, 252, 0.35)',
+        badge: '⚡ Bioenergetics Core',
+        desc: 'Generates ATP via oxidative phosphorylation. Vital for nursing assessment of hypoxia, lactic acidosis, sepsis, and high-energy organs like the myocardium and brain.'
+      },
+      {
+        id: 'lysosomes',
+        name: 'Lysosomes, Peroxisomes & Cyto',
+        shortName: 'Lysosomes & Cytoskeleton',
+        organelle: 'Lysosomes, Peroxisomes, Microtubules & Microfilaments',
+        accent: '#FB7185', // Coral Rose
+        soft: 'rgba(251, 113, 133, 0.16)',
+        border: 'rgba(251, 113, 133, 0.42)',
+        glow: 'rgba(251, 113, 133, 0.35)',
+        badge: '🛡️ Defense & Architecture',
+        desc: 'Handles acid hydrolase digestion, reactive oxygen detoxification, and structural motility/division. Relevant to storage diseases, oxidative stress, and ciliary/mitotic nursing care.'
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. COMPLETE 40-QUESTION NURSING BANK
+    //    - 25 Multiple Choice Questions (MCQ) — Compulsory Core
+    //    - 8 True / False Questions (TF)
+    //    - 7 Interactive Matching Challenges (MATCH)
+    // -----------------------------------------------------------------------
+    const QUESTION_BANK = [
+      // --- MULTIPLE CHOICE QUESTIONS (1 - 25) ---
+      {
+        id: 1,
+        type: 'MCQ',
+        module: 'nucleus',
+        hots: 'Analysis',
+        prompt: 'A nursing student reviews cellular division in rapidly renewing intestinal epithelium. Which nuclear structure is primarily responsible for assembling ribosomal subunits needed for high rates of protein synthesis?',
+        options: [
+          'Nuclear pore complex',
+          'Nucleolus',
+          'Nuclear lamina',
+          'Euchromatin periphery'
+        ],
+        correctIndex: 1,
+        correctText: 'Nucleolus',
+        rationale: 'The nucleolus is a dense non-membranous region within the nucleus that transcribes ribosomal RNA (rRNA) and assembles ribosomal subunits. Rapidly dividing or secreting cells (such as intestinal mucosal cells) have prominent nucleoli to support heavy protein synthesis.'
+      },
+      {
+        id: 2,
+        type: 'MCQ',
+        module: 'nucleus',
+        hots: 'Synthesis',
+        prompt: 'Why is euchromatin clinically significant when comparing transcriptionally active neurons with inactive condensed chromatin regions?',
+        options: [
+          'Euchromatin is tightly coiled around histones to prevent RNA polymerase binding',
+          'Euchromatin is loosely packed DNA accessible for gene transcription and cellular adaptation',
+          'Euchromatin contains mitochondrial circular DNA exclusively',
+          'Euchromatin degrades damaged mRNA inside the nucleoplasm'
+        ],
+        correctIndex: 1,
+        correctText: 'Euchromatin is loosely packed DNA accessible for gene transcription and cellular adaptation',
+        rationale: 'Euchromatin is less condensed than heterochromatin, allowing transcription factors and RNA polymerase to access genes required for active cell function, stress response, and protein production.'
+      },
+      {
+        id: 3,
+        type: 'MCQ',
+        module: 'nucleus',
+        hots: 'Evaluation',
+        prompt: 'A patient receives an oncology medication that cross-links DNA strands during S phase. Which cellular process is most directly disrupted first?',
+        options: [
+          'Semi-conservative DNA replication',
+          'Lysosomal autophagosome fusion',
+          'Oxidative decarboxylation in the matrix',
+          'Passive simple diffusion of oxygen'
+        ],
+        correctIndex: 0,
+        correctText: 'Semi-conservative DNA replication',
+        rationale: 'During S phase of interphase, the cell replicates its nuclear genome prior to mitosis. Cross-linking DNA prevents strand separation and replication fork progression, halting cell proliferation—especially in fast-turnover tissues.'
+      },
+      {
+        id: 4,
+        type: 'MCQ',
+        module: 'nucleus',
+        hots: 'Analysis',
+        prompt: 'Which structure regulates bidirectional molecular traffic—such as mRNA export and transcription factor import—across the double nuclear envelope?',
+        options: [
+          'Centrosome',
+          'Nuclear pore complex',
+          'Tight junction',
+          'Desmosome'
+        ],
+        correctIndex: 1,
+        correctText: 'Nuclear pore complex',
+        rationale: 'Nuclear pore complexes penetrate the inner and outer nuclear membranes, controlling selective transport of proteins, ribosomal subunits, and RNA molecules between the nucleus and cytoplasm.'
+      },
+      {
+        id: 5,
+        type: 'MCQ',
+        module: 'nucleus',
+        hots: 'Analysis',
+        prompt: 'A nurse observes a cell arrested in G1 checkpoint due to DNA damage. What is the primary physiological purpose of this checkpoint arrest?',
+        options: [
+          'Force immediate apoptosis without attempting repair',
+          'Allow DNA repair mechanisms to act before committing to chromosome replication',
+          'Increase ATP consumption by doubling mitochondrial cristae',
+          'Export all nuclear histones into the extracellular fluid'
+        ],
+        correctIndex: 1,
+        correctText: 'Allow DNA repair mechanisms to act before committing to chromosome replication',
+        rationale: 'The G1 checkpoint verifies DNA integrity and cell readiness before S-phase DNA synthesis begins, preventing propagation of mutations to daughter cells.'
+      },
+      {
+        id: 6,
+        type: 'MCQ',
+        module: 'ribosomes',
+        hots: 'Synthesis',
+        prompt: 'Hypoalbuminemia in a patient with chronic liver dysfunction reduces plasma oncotic pressure, leading to peripheral edema. Which organelle is primarily responsible for synthesizing plasma albumin?',
+        options: [
+          'Ribosomes associated with the rough endoplasmic reticulum',
+          'Peroxisomes',
+          'Centrioles',
+          'Contractile vacuoles'
+        ],
+        correctIndex: 0,
+        correctText: 'Ribosomes associated with the rough endoplasmic reticulum',
+        rationale: 'Export and plasma proteins such as albumin are synthesized on ribosomes bound to the rough endoplasmic reticulum (RER) and enter the ER lumen for folding and secretion.'
+      },
+      {
+        id: 7,
+        type: 'MCQ',
+        module: 'ribosomes',
+        hots: 'Evaluation',
+        prompt: 'Why does the Na⁺/K⁺-ATPase pump move 3 Na⁺ ions out of the cell for every 2 K⁺ ions pumped in using 1 ATP?',
+        options: [
+          'It creates both a chemical gradient and a net electronegative interior essential for excitability and secondary transport',
+          'It equalizes intracellular and extracellular sodium concentrations to zero',
+          'It relies purely on passive concentration-driven diffusion without ATP',
+          'It pumps water directly across the hydrophobic lipid core'
+        ],
+        correctIndex: 0,
+        correctText: 'It creates both a chemical gradient and a net electronegative interior essential for excitability and secondary transport',
+        rationale: 'Exporting 3 positive charges while importing 2 positive charges makes the pump electrogenic, maintaining resting membrane potential, cell volume control, and sodium gradients used by symporters/antiporters.'
+      },
+      {
+        id: 8,
+        type: 'MCQ',
+        module: 'ribosomes',
+        hots: 'Analysis',
+        prompt: 'A nurse administers a hypertonic intravenous solution. What happens to normal red blood cells placed in a hypertonic extracellular environment?',
+        options: [
+          'Water moves out of the cells by osmosis, causing crenation (shrinkage)',
+          'Water moves into the cells by osmosis, causing hemolysis (rupture)',
+          'No net water movement occurs because aquaporins close completely',
+          'Sodium ions freely diffuse inward to swell the cell'
+        ],
+        correctIndex: 0,
+        correctText: 'Water moves out of the cells by osmosis, causing crenation (shrinkage)',
+        rationale: 'In a hypertonic solution, extracellular solute concentration (osmolarity) is higher than intracellular osmolarity; water moves osmotically out of the cell, causing crenation.'
+      },
+      {
+        id: 9,
+        type: 'MCQ',
+        module: 'ribosomes',
+        hots: 'Analysis',
+        prompt: 'Which transport mechanism moves glucose down its concentration gradient across a cell membrane using a specific transmembrane carrier without expending ATP?',
+        options: [
+          'Simple diffusion',
+          'Facilitated diffusion',
+          'Primary active transport',
+          'Exocytosis'
+        ],
+        correctIndex: 1,
+        correctText: 'Facilitated diffusion',
+        rationale: 'Glucose is a polar molecule that cannot cross the hydrophobic lipid bilayer unaided; GLUT transporters mediate facilitated diffusion down the concentration gradient without direct ATP hydrolysis.'
+      },
+      {
+        id: 10,
+        type: 'MCQ',
+        module: 'ribosomes',
+        hots: 'Synthesis',
+        prompt: 'Which membrane component stabilizes bilayer fluidity across temperature shifts and prevents tight packing of fatty acid tails?',
+        options: [
+          'Cholesterol',
+          'Glycogen granules',
+          'Creatine phosphate',
+          'Myoglobin'
+        ],
+        correctIndex: 0,
+        correctText: 'Cholesterol',
+        rationale: 'Cholesterol intercalates between phospholipids in animal cell membranes, moderating fluidity and mechanical stability.'
+      },
+      {
+        id: 11,
+        type: 'MCQ',
+        module: 'golgi',
+        hots: 'Analysis',
+        prompt: 'After proteins are synthesized on the rough ER, which organelle modifies oligosaccharide chains, sorts cargo, and packages molecules into secretory or membrane vesicles?',
+        options: [
+          'Golgi apparatus',
+          'Nucleolus',
+          'Peroxisome',
+          'Intermediate filament'
+        ],
+        correctIndex: 0,
+        correctText: 'Golgi apparatus',
+        rationale: 'The Golgi apparatus receives transport vesicles at its cis face, performs post-translational modifications (such as glycosylation), and dispatches sorted cargo from its trans face.'
+      },
+      {
+        id: 12,
+        type: 'MCQ',
+        module: 'golgi',
+        hots: 'Synthesis',
+        prompt: 'Hepatocytes and skeletal muscle cells rely heavily on which organelle for calcium ion (Ca²⁺) storage/release and lipid/steroid metabolism?',
+        options: [
+          'Smooth endoplasmic reticulum',
+          'Lysosome',
+          'Centrosome',
+          'Nucleolar organizer'
+        ],
+        correctIndex: 0,
+        correctText: 'Smooth endoplasmic reticulum',
+        rationale: 'The smooth endoplasmic reticulum (SER) lacks attached ribosomes and specializes in lipid/steroid synthesis, detoxification in hepatocytes, and Ca²⁺ sequestration (e.g., sarcoplasmic reticulum in muscle).'
+      },
+      {
+        id: 13,
+        type: 'MCQ',
+        module: 'golgi',
+        hots: 'Evaluation',
+        prompt: 'A defect in mannose-6-phosphate tagging within the Golgi apparatus would most directly impair protein delivery to which destination?',
+        options: [
+          'Lysosomes',
+          'Mitochondrial matrix',
+          'Nuclear pores',
+          'Extracellular interstitial matrix only'
+        ],
+        correctIndex: 0,
+        correctText: 'Lysosomes',
+        rationale: 'Mannose-6-phosphate serves as the sorting signal that directs acid hydrolase enzymes from the trans-Golgi network into endosomes/lysosomes.'
+      },
+      {
+        id: 14,
+        type: 'MCQ',
+        module: 'golgi',
+        hots: 'Analysis',
+        prompt: 'Release of neurotransmitters from a presynaptic axon terminal into the synaptic cleft occurs primarily via which process?',
+        options: [
+          'Exocytosis',
+          'Pinocytosis',
+          'Simple lipid diffusion',
+          'Osmotic filtration'
+        ],
+        correctIndex: 0,
+        correctText: 'Exocytosis',
+        rationale: 'Synaptic vesicles fuse with the presynaptic plasma membrane in response to Ca²⁺ influx, releasing neurotransmitters into the synaptic cleft via exocytosis.'
+      },
+      {
+        id: 15,
+        type: 'MCQ',
+        module: 'golgi',
+        hots: 'Analysis',
+        prompt: 'Receptor-mediated endocytosis differs from non-specific pinocytosis primarily because receptor-mediated endocytosis:',
+        options: [
+          'Uses specific cell-surface receptors to selectively concentrate target ligands (such as LDL)',
+          'Requires zero membrane curvature or clathrin/adaptor proteins',
+          'Only transports large whole bacteria into macrophages',
+          'Occurs exclusively across the nuclear envelope'
+        ],
+        correctIndex: 0,
+        correctText: 'Uses specific cell-surface receptors to selectively concentrate target ligands (such as LDL)',
+        rationale: 'Receptor-mediated endocytosis selectively captures specific ligands bound to transmembrane receptors (e.g., LDL uptake), whereas phagocytosis engulfs large particles/microbes and pinocytosis samples fluid.'
+      },
+      {
+        id: 16,
+        type: 'MCQ',
+        module: 'mitochondria',
+        hots: 'Evaluation',
+        prompt: 'A septic patient experiences severe cellular hypoxia. How does impaired mitochondrial oxidative phosphorylation affect cellular homeostasis?',
+        options: [
+          'ATP synthesis drops sharply, impairing ion pumps like Na⁺/K⁺-ATPase and promoting cell swelling',
+          'Mitochondria immediately convert lactic acid into excess glucose inside the matrix',
+          'Intracellular pH rises above 7.8 due to oxygen accumulation',
+          'Ribosomes increase ATP production to replace mitochondrial output'
+        ],
+        correctIndex: 0,
+        correctText: 'ATP synthesis drops sharply, impairing ion pumps like Na⁺/K⁺-ATPase and promoting cell swelling',
+        rationale: 'Without oxygen as the final electron acceptor in the electron transport chain, ATP production falls, ATP-dependent Na⁺/K⁺ pumps fail, Na⁺ and water accumulate intracellularly (hydropic swelling), and anaerobic glycolysis increases lactate.'
+      },
+      {
+        id: 17,
+        type: 'MCQ',
+        module: 'mitochondria',
+        hots: 'Analysis',
+        prompt: 'Why are mitochondrial cristae extensively folded inward?',
+        options: [
+          'They greatly expand surface area for electron transport chain complexes and ATP synthase',
+          'They store digestive lysozymes at acidic pH 5.0',
+          'They form spindle fibers during metaphase',
+          'They synthesize ribosomal RNA subunits'
+        ],
+        correctIndex: 0,
+        correctText: 'They greatly expand surface area for electron transport chain complexes and ATP synthase',
+        rationale: 'Infoldings of the inner mitochondrial membrane (cristae) increase surface area to house large numbers of respiratory chain complexes and ATP synthase molecules, maximizing ATP output.'
+      },
+      {
+        id: 18,
+        type: 'MCQ',
+        module: 'mitochondria',
+        hots: 'Analysis',
+        prompt: 'Which metabolic pathway takes place directly within the mitochondrial matrix?',
+        options: [
+          'Citric acid (Krebs) cycle',
+          'Glycolysis',
+          'mRNA splicing',
+          'Glycosylation in trans-Golgi cisternae'
+        ],
+        correctIndex: 0,
+        correctText: 'Citric acid (Krebs) cycle',
+        rationale: 'The citric acid cycle and beta-oxidation of fatty acids occur in the mitochondrial matrix, generating NADH and FADH₂ to feed the electron transport chain on the inner membrane. Glycolysis occurs in the cytosol.'
+      },
+      {
+        id: 19,
+        type: 'MCQ',
+        module: 'mitochondria',
+        hots: 'Synthesis',
+        prompt: 'Which organs/tissues in a nursing patient typically exhibit the highest mitochondrial density per cell?',
+        options: [
+          'Heart muscle, skeletal muscle, and neurons',
+          'Mature red blood cells (erythrocytes) and stratum corneum keratinocytes',
+          'Adipose lipid droplets and extracellular matrix',
+          'Mature platelets devoid of nuclei'
+        ],
+        correctIndex: 0,
+        correctText: 'Heart muscle, skeletal muscle, and neurons',
+        rationale: 'Cardiac myocytes, active skeletal muscle fibers, and neurons have high continuous ATP demands for contraction and ion gradient maintenance, giving them abundant mitochondria.'
+      },
+      {
+        id: 20,
+        type: 'MCQ',
+        module: 'mitochondria',
+        hots: 'Evaluation',
+        prompt: 'Cytochrome c release from mitochondria into the cytosol is classically associated with which cellular pathway?',
+        options: [
+          'Intrinsic (mitochondrial) pathway of programmed cell death (apoptosis)',
+          'Facilitated diffusion of chloride ions',
+          'Synthesis of steroid hormones in smooth ER',
+          'Formation of desmosomal plaques'
+        ],
+        correctIndex: 0,
+        correctText: 'Intrinsic (mitochondrial) pathway of programmed cell death (apoptosis)',
+        rationale: 'Release of cytochrome c from damaged mitochondria into the cytosol activates apoptosome formation and caspase cascades leading to regulated apoptosis.'
+      },
+      {
+        id: 21,
+        type: 'MCQ',
+        module: 'lysosomes',
+        hots: 'Analysis',
+        prompt: 'Lysosomal hydrolytic enzymes function optimally at an acidic pH (~4.5–5.0). How is this acidic environment maintained?',
+        options: [
+          'Vacuolar H⁺-ATPase proton pumps in the lysosomal membrane pump H⁺ into the lumen',
+          'Simple diffusion of bicarbonate ions into the lysosome',
+          'Mitochondrial oxidative phosphorylation inside the lysosome',
+          'Glycogen breakdown releasing lactic acid'
+        ],
+        correctIndex: 0,
+        correctText: 'Vacuolar H⁺-ATPase proton pumps in the lysosomal membrane pump H⁺ into the lumen',
+        rationale: 'ATP-driven proton pumps (V-ATPases) actively transport H⁺ ions into the lysosome lumen, maintaining the low pH required by acid hydrolases while protecting the neutral cytosol.'
+      },
+      {
+        id: 22,
+        type: 'MCQ',
+        module: 'lysosomes',
+        hots: 'Synthesis',
+        prompt: 'Peroxisomes play an essential role in detoxifying harmful substances and breaking down very-long-chain fatty acids using which key enzyme?',
+        options: [
+          'Catalase',
+          'DNA polymerase',
+          'Amylase',
+          'Troponin'
+        ],
+        correctIndex: 0,
+        correctText: 'Catalase',
+        rationale: 'Peroxisomal oxidases generate hydrogen peroxide (H₂O₂), and catalase rapidly decomposes H₂O₂ into water and oxygen (2 H₂O₂ → 2 H₂O + O₂), preventing oxidative cell damage.'
+      },
+      {
+        id: 23,
+        type: 'MCQ',
+        module: 'lysosomes',
+        hots: 'Evaluation',
+        prompt: 'A nurse cares for a patient with respiratory airway clearance impairment linked to immotile cilia. Which cytoskeletal protein forms the 9+2 axoneme core of motile cilia?',
+        options: [
+          'Microtubules (tubulin dimers)',
+          'Actin microfilaments',
+          'Keratin intermediate filaments',
+          'Collagen triple helices'
+        ],
+        correctIndex: 0,
+        correctText: 'Microtubules (tubulin dimers)',
+        rationale: 'Motile cilia and flagella rely on microtubule doublets arranged in a 9+2 pattern driven by dynein motor proteins to sweep mucus and debris along respiratory airways.'
+      },
+      {
+        id: 24,
+        type: 'MCQ',
+        module: 'lysosomes',
+        hots: 'Analysis',
+        prompt: 'Which cytoskeletal element provides high tensile strength and resists mechanical stretching in epithelial and skin cells subjected to friction?',
+        options: [
+          'Intermediate filaments',
+          'Microtubules',
+          'Secretory granules',
+          'Peroxisomal cores'
+        ],
+        correctIndex: 0,
+        correctText: 'Intermediate filaments',
+        rationale: 'Intermediate filaments (such as keratins and neurofilaments) form ropelike structures that provide mechanical stability and resistance to tension/shear stress.'
+      },
+      {
+        id: 25,
+        type: 'MCQ',
+        module: 'lysosomes',
+        hots: 'Synthesis',
+        prompt: 'Autophagy is a vital cellular housekeeping mechanism in which:',
+        options: [
+          'Damaged organelles or misfolded proteins are enclosed in an autophagosome and fused with a lysosome for recycling',
+          'The plasma membrane dissolves to release all cytoplasm',
+          'DNA is permanently deleted from somatic cells',
+          'Sodium ions are pumped out without ATP'
+        ],
+        correctIndex: 0,
+        correctText: 'Damaged organelles or misfolded proteins are enclosed in an autophagosome and fused with a lysosome for recycling',
+        rationale: 'Autophagy sequesters worn-out organelles or protein aggregates in double-membraned autophagosomes that fuse with lysosomes to degrade and recycle building blocks.'
+      },
+
+      // --- TRUE / FALSE QUESTIONS (26 - 33) ---
+      {
+        id: 26,
+        type: 'TF',
+        module: 'ribosomes',
+        hots: 'Analysis',
+        prompt: 'True or False: In osmosis, water moves from a region of lower solute concentration (higher water potential) to a region of higher solute concentration (lower water potential) across a selectively permeable membrane.',
+        options: ['True', 'False'],
+        correctIndex: 0,
+        correctText: 'True',
+        rationale: 'True. Osmosis is the net movement of water across a selectively permeable membrane down its water concentration gradient—from lower solute concentration to higher solute concentration.'
+      },
+      {
+        id: 27,
+        type: 'TF',
+        module: 'mitochondria',
+        hots: 'Analysis',
+        prompt: 'True or False: Mature human red blood cells (erythrocytes) contain abundant mitochondria so they can generate large amounts of ATP via oxidative phosphorylation.',
+        options: ['True', 'False'],
+        correctIndex: 1,
+        correctText: 'False',
+        rationale: 'False. Mature mammalian erythrocytes lack nuclei and mitochondria, relying on anaerobic glycolysis for ATP so they do not consume the oxygen they transport.'
+      },
+      {
+        id: 28,
+        type: 'TF',
+        module: 'nucleus',
+        hots: 'Analysis',
+        prompt: 'True or False: Somatic human body cells are normally diploid (2n = 46 chromosomes), whereas mature gametes (ova and sperm) are haploid (n = 23 chromosomes).',
+        options: ['True', 'False'],
+        correctIndex: 0,
+        correctText: 'True',
+        rationale: 'True. Normal human somatic cells have 46 chromosomes (23 pairs), while gametes produced by meiosis have 23 chromosomes so fertilization restores the diploid number.'
+      },
+      {
+        id: 29,
+        type: 'TF',
+        module: 'golgi',
+        hots: 'Synthesis',
+        prompt: 'True or False: Proteins destined for secretion outside the cell follow a pathway from rough ER → Golgi apparatus → secretory vesicle → plasma membrane.',
+        options: ['True', 'False'],
+        correctIndex: 0,
+        correctText: 'True',
+        rationale: 'True. Secretory proteins synthesized on rough ER travel via transport vesicles to the Golgi apparatus for modification and sorting, then exit in secretory vesicles via exocytosis.'
+      },
+      {
+        id: 30,
+        type: 'TF',
+        module: 'ribosomes',
+        hots: 'Evaluation',
+        prompt: 'True or False: Secondary active transport directly hydrolyzes ATP at the carrier protein to move substances against their electrochemical gradient.',
+        options: ['True', 'False'],
+        correctIndex: 1,
+        correctText: 'False',
+        rationale: 'False. Secondary active transport (symport or antiport) uses the potential energy of an existing ion gradient (commonly Na⁺ maintained by primary active Na⁺/K⁺-ATPase) rather than direct ATP hydrolysis at that carrier.'
+      },
+      {
+        id: 31,
+        type: 'TF',
+        module: 'lysosomes',
+        hots: 'Analysis',
+        prompt: 'True or False: Actin microfilaments participate in cell motility, muscle contraction interactions, and cleavage furrow constriction during cytokinesis.',
+        options: ['True', 'False'],
+        correctIndex: 0,
+        correctText: 'True',
+        rationale: 'True. Actin microfilaments form a dynamic cortical network and contractile ring that drives cell movement, microvillus support, and cytokinesis.'
+      },
+      {
+        id: 32,
+        type: 'TF',
+        module: 'lysosomes',
+        hots: 'Evaluation',
+        prompt: 'True or False: If lysosomal enzymes leak into a neutral-pH cytosol (pH ~7.2), they always digest cellular proteins at maximum catalytic speed.',
+        options: ['True', 'False'],
+        correctIndex: 1,
+        correctText: 'False',
+        rationale: 'False. Lysosomal acid hydrolases require an acidic pH (~4.5–5.0) for optimal activity and are much less active at cytosolic pH (~7.2), which serves as a built-in safety buffer.'
+      },
+      {
+        id: 33,
+        type: 'TF',
+        module: 'nucleus',
+        hots: 'Synthesis',
+        prompt: 'True or False: Mitosis produces two genetically identical daughter cells from one parent cell for tissue growth and repair.',
+        options: ['True', 'False'],
+        correctIndex: 0,
+        correctText: 'True',
+        rationale: 'True. Mitotic division partitions replicated chromosomes equally into two genetically identical daughter cells to support growth, tissue renewal, and wound healing.'
+      },
+
+      // --- INTERACTIVE MATCHING QUESTIONS (34 - 40) ---
+      {
+        id: 34,
+        type: 'MATCH',
+        module: 'nucleus',
+        hots: 'Analysis',
+        prompt: 'Match each Nuclear & Genetic Component (Left) with its Primary Physiological Function (Right).',
+        pairs: [
+          { left: 'Nucleolus', right: 'Ribosomal RNA synthesis & subunit assembly' },
+          { left: 'Nuclear Pore Complex', right: 'Selective RNA/protein transport across envelope' },
+          { left: 'Euchromatin', right: 'Accessible DNA active in gene transcription' }
+        ],
+        correctText: 'Nucleolus → rRNA/subunits; Nuclear Pore → Selective transport; Euchromatin → Active transcription',
+        rationale: 'Each nuclear component supports gene expression: euchromatin permits transcription, nuclear pores mediate nucleocytoplasmic trafficking, and the nucleolus builds ribosome subunits.'
+      },
+      {
+        id: 35,
+        type: 'MATCH',
+        module: 'ribosomes',
+        hots: 'Synthesis',
+        prompt: 'Match each Membrane Transport Mechanism (Left) with its Nursing / Physiological Example (Right).',
+        pairs: [
+          { left: 'Osmosis', right: 'Water shift causing cell crenation in hypertonic fluid' },
+          { left: 'Primary Active Transport', right: 'Na⁺/K⁺-ATPase pumping 3 Na⁺ out & 2 K⁺ in' },
+          { left: 'Facilitated Diffusion', right: 'Carrier-mediated glucose entry down gradient' }
+        ],
+        correctText: 'Osmosis → Hypertonic water shift; Primary Active → Na⁺/K⁺-ATPase; Facilitated → Carrier glucose entry',
+        rationale: 'Distinguishing osmosis, carrier-mediated passive transport, and ATP-driven ion pumps underpins fluid balance, insulin/glucose uptake, and excitable cell physiology.'
+      },
+      {
+        id: 36,
+        type: 'MATCH',
+        module: 'golgi',
+        hots: 'Analysis',
+        prompt: 'Match each Endomembrane / Secretory Structure (Left) with its Functional Role (Right).',
+        pairs: [
+          { left: 'Rough Endoplasmic Reticulum', right: 'Ribosome-studded folding of secretory/membrane proteins' },
+          { left: 'Smooth Endoplasmic Reticulum', right: 'Lipid/steroid synthesis & calcium ion storage' },
+          { left: 'Golgi Apparatus', right: 'Glycosylation, sorting & secretory vesicle packaging' }
+        ],
+        correctText: 'Rough ER → Protein folding; Smooth ER → Lipids & Ca²⁺; Golgi → Sorting & packaging',
+        rationale: 'Protein and lipid trafficking relies on coordinated specialization across rough ER, smooth ER, and the Golgi complex.'
+      },
+      {
+        id: 37,
+        type: 'MATCH',
+        module: 'mitochondria',
+        hots: 'Evaluation',
+        prompt: 'Match each Bioenergetic Feature (Left) with its Role in Cellular ATP Production (Right).',
+        pairs: [
+          { left: 'Mitochondrial Cristae', right: 'Folded inner membrane housing ETC & ATP synthase' },
+          { left: 'Mitochondrial Matrix', right: 'Site of citric acid (Krebs) cycle reactions' },
+          { left: 'Cellular Hypoxia', right: 'Reduced oxidative ATP & rising lactate/cell swelling' }
+        ],
+        correctText: 'Cristae → ETC/ATP synthase surface; Matrix → Citric acid cycle; Hypoxia → Low ATP & lactate',
+        rationale: 'Connecting cristae and matrix biochemistry to hypoxia helps nursing students anticipate metabolic acidosis and cellular edema in low-perfusion states.'
+      },
+      {
+        id: 38,
+        type: 'MATCH',
+        module: 'lysosomes',
+        hots: 'Analysis',
+        prompt: 'Match each Degradation / Detoxification Organelle (Left) with its Primary Role (Right).',
+        pairs: [
+          { left: 'Lysosome', right: 'Acid hydrolase digestion & autophagy recycling' },
+          { left: 'Peroxisome', right: 'Catalase breakdown of H₂O₂ & long-chain fatty acids' },
+          { left: 'Autophagosome', right: 'Engulfs worn-out organelles for lysosomal breakdown' }
+        ],
+        correctText: 'Lysosome → Acid hydrolases; Peroxisome → Catalase & H₂O₂; Autophagosome → Organelle turnover',
+        rationale: 'Lysosomes and peroxisomes maintain intracellular cleanliness through complementary acidic hydrolysis and oxidative detoxification pathways.'
+      },
+      {
+        id: 39,
+        type: 'MATCH',
+        module: 'lysosomes',
+        hots: 'Synthesis',
+        prompt: 'Match each Cytoskeletal Element (Left) with its Structural or Motility Function (Right).',
+        pairs: [
+          { left: 'Microtubules', right: 'Tracks for organelle transport & 9+2 ciliary motion' },
+          { left: 'Microfilaments (Actin)', right: 'Cytokinesis cleavage furrow & cell surface motility' },
+          { left: 'Intermediate Filaments', right: 'High tensile strength resisting mechanical stretch' }
+        ],
+        correctText: 'Microtubules → Tracks & cilia; Microfilaments → Motility & cytokinesis; Intermediate → Tensile strength',
+        rationale: 'The three cytoskeletal filament classes provide distinct mechanical and dynamic capabilities required for cell shape, movement, and division.'
+      },
+      {
+        id: 40,
+        type: 'MATCH',
+        module: 'ribosomes',
+        hots: 'Evaluation',
+        prompt: 'Match each Bulk Transport Process (Left) with its Cellular Mechanism (Right).',
+        pairs: [
+          { left: 'Phagocytosis', right: 'Engulfment of large particles or pathogens ("cell eating")' },
+          { left: 'Pinocytosis', right: 'Non-specific uptake of extracellular fluid ("cell drinking")' },
+          { left: 'Exocytosis', right: 'Vesicle fusion releasing neurotransmitters or hormones out' }
+        ],
+        correctText: 'Phagocytosis → Pathogen/particle engulfment; Pinocytosis → Fluid uptake; Exocytosis → Secretion out',
+        rationale: 'Bulk vesicle transport allows immune cells, absorptive epithelia, and endocrine/neural cells to exchange large molecules and signals.'
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 3. INITIAL USER TESTING RECORDS (4 REQUIRED VERIFIED RECORDS)
+    // -----------------------------------------------------------------------
+    const INITIAL_TESTING_RECORDS = [
+      {
+        tester: 'Nur Salwa Binti Abdul Rahman (2026820684)',
+        usability: '5/5',
+        clarity: '5/5',
+        comment: 'The EduGame was very interesting and enjoyable. The colourful graphics and interactive activities made learning about cell organization more fun and easier to understand. I really enjoyed playing this game.',
+        action: 'Verified Record'
+      },
+      {
+        tester: 'Norfarah Binti Norsabaruddin (2026691996)',
+        usability: '5/5',
+        clarity: '5/5',
+        comment: 'This game helped me understand the different organelles in a cell and their functions. The questions and activities helped me remember the important information better.',
+        action: 'Verified Record'
+      },
+      {
+        tester: 'Nurulhuda Binti Zainal Abidin (2026634856)',
+        usability: '5/5',
+        clarity: '5/5',
+        comment: 'I love the design of this EduGame because it is attractive, creative and easy to navigate. The animations and interactive features made me more excited to learn.',
+        action: 'Verified Record'
+      },
+      {
+        tester: 'Nurul Nasuha Binti Mohd Hanafi (2026891098)',
+        usability: '5/5',
+        clarity: '5/5',
+        comment: 'Before playing this game, I found cell organization quite difficult to understand. However, this EduGame helped me identify the cell structures and understand their functions more clearly',
+        action: 'Verified Record'
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 4. APPLICATION STATE & LOCALSTORAGE KEYS
+    // -----------------------------------------------------------------------
+    const STORAGE_KEYS = {
+      LEADERBOARD: 'bhs405_2026_leaderboard_v1',
+      TESTING: 'bhs405_2026_user_testing_v1',
+      SESSION: 'bhs405_2026_session_v1',
+      THEME: 'bhs405_2026_theme_v1'
+    };
+
+    let state = {
+      currentQuestionIndex: 0,
+      activeModuleId: 'nucleus',
+      score: 0,
+      streak: 0,
+      attemptsCount: 0,
+      correctFirstTryOrSolved: {}, // questionId -> { solved: true, points: number, attempts: number }
+      answeredCurrent: false,
+      soundEnabled: true,
+      matchingSelections: {} // leftIndex -> rightIndex for current MATCH question
+    };
+
+    // -----------------------------------------------------------------------
+    // 5. SUBTLE WEB AUDIO API SOUND EFFECTS (NO EXTERNAL AUDIO FILES)
+    // -----------------------------------------------------------------------
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'correct') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.18); // G5
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'wrong') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(260, now);
+          osc.frequency.linearRampToValueAtTime(195, now + 0.22);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        }
+      } catch (_) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = state.soundEnabled ? 'Audio On' : 'Muted';
+      showToast(state.soundEnabled ? 'Sound effects enabled.' : 'Sound effects muted.', 'info');
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. THEME SWITCHER (LIGHT #F8F9FA / DARK #121417) & DYNAMIC CELL ACCENTS
+    // -----------------------------------------------------------------------
+    function applySavedTheme() {
+      const saved = localStorage.getItem(STORAGE_KEYS.THEME) || 'dark';
+      const html = document.documentElement;
+      if (saved === 'dark') {
+        html.classList.add('dark');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeLabel').textContent = 'Dark';
+      } else {
+        html.classList.remove('dark');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeLabel').textContent = 'Light';
+      }
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDarkNow = html.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEYS.THEME, isDarkNow ? 'dark' : 'light');
+      document.getElementById('themeIcon').textContent = isDarkNow ? '🌙' : '☀️';
+      document.getElementById('themeLabel').textContent = isDarkNow ? 'Dark' : 'Light';
+      playTone('click');
+    }
+
+    function applyCellAccent(moduleId) {
+      const mod = CELL_MODULES.find((m) => m.id === moduleId) || CELL_MODULES[0];
+      state.activeModuleId = mod.id;
+      document.documentElement.style.setProperty('--cell-accent', mod.accent);
+      document.documentElement.style.setProperty('--cell-accent-soft', mod.soft);
+      document.documentElement.style.setProperty('--cell-accent-border', mod.border);
+      document.documentElement.style.setProperty('--cell-glow', mod.glow);
+
+      document.getElementById('activeCellShortName').textContent = mod.shortName;
+      document.getElementById('inspectorTitle').textContent = `${mod.name} — ${mod.organelle}`;
+      document.getElementById('inspectorDesc').textContent = mod.desc;
+
+      renderNetworkNodes();
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. NON-BLOCKING TOAST NOTIFICATIONS
+    // -----------------------------------------------------------------------
+    function showToast(message, tone = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors =
+        tone === 'success'
+          ? 'bg-emerald-950/95 text-emerald-100 border-emerald-500/50'
+          : tone === 'warn'
+          ? 'bg-amber-950/95 text-amber-100 border-amber-500/50'
+          : 'bg-slate-900/95 text-slate-100 border-slate-600/50';
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-[14px] border text-xs sm:text-sm font-medium shadow-xl backdrop-blur-md transition-all ${colors}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        setTimeout(() => toast.remove(), 250);
+      }, 2800);
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. TAB & MODAL NAVIGATION
+    // -----------------------------------------------------------------------
+    function switchPrimaryTab(tabName) {
+      playTone('click');
+      const views = {
+        play: document.getElementById('viewPlay'),
+        portfolio: document.getElementById('viewPortfolio'),
+        leaderboard: document.getElementById('viewLeaderboard')
+      };
+      const tabs = {
+        play: document.getElementById('tabPlayBtn'),
+        portfolio: document.getElementById('tabPortfolioBtn'),
+        leaderboard: document.getElementById('tabLeaderboardBtn')
+      };
+
+      Object.keys(views).forEach((k) => {
+        views[k].classList.toggle('hidden', k !== tabName);
+        const active = k === tabName;
+        tabs[k].className = active
+          ? 'primary-tab px-3 sm:px-4 py-1.5 rounded-pill text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
+          : 'primary-tab px-3 sm:px-4 py-1.5 rounded-pill text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+      });
+
+      if (tabName === 'leaderboard') {
+        renderFullLeaderboard();
+      } else if (tabName === 'portfolio') {
+        renderUserTestingTable();
+        renderQuestionBankList();
+      }
+    }
+
+    function openRulesModal() {
+      document.getElementById('rulesModal').classList.remove('hidden');
+      document.getElementById('rulesModal').classList.add('flex');
+    }
+
+    function closeRulesModal() {
+      document.getElementById('rulesModal').classList.add('hidden');
+      document.getElementById('rulesModal').classList.remove('flex');
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. NETWORK MAP RENDERING & MODULE SELECTION
+    // -----------------------------------------------------------------------
+    function renderNetworkNodes() {
+      const container = document.getElementById('cellNetworkNodes');
+      container.innerHTML = '';
+
+      CELL_MODULES.forEach((mod) => {
+        const moduleQuestions = QUESTION_BANK.filter((q) => q.module === mod.id);
+        const solvedInMod = moduleQuestions.filter((q) => state.correctFirstTryOrSolved[q.id]?.solved).length;
+        const isSelected = state.activeModuleId === mod.id;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.onclick = () => selectCellModule(mod.id);
+        card.className = `text-left p-3.5 rounded-[16px] border transition-all flex flex-col justify-between gap-2.5 ${
+          isSelected
+            ? 'bg-slate-800/95 scale-[1.01]'
+            : 'bg-slate-900/70 hover:bg-slate-800/70 border-slate-800'
+        }`;
+        card.style.borderColor = isSelected ? mod.accent : '';
+        card.style.boxShadow = isSelected ? `0 0 22px -4px ${mod.glow}` : '';
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="w-3 h-3 rounded-full shrink-0 animate-node-pulse" style="background-color: ${mod.accent}; box-shadow: 0 0 10px ${mod.accent};"></span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-pill" style="background-color: ${mod.soft}; color: ${mod.accent};">
+              ${solvedInMod}/${moduleQuestions.length} Solved
+            </span>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm text-white leading-snug">${mod.name}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">${mod.badge}</div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectCellModule(moduleId) {
+      playTone('click');
+      applyCellAccent(moduleId);
+      // Jump to the first question belonging to this cell module
+      const idx = QUESTION_BANK.findIndex((q) => q.module === moduleId);
+      if (idx !== -1) {
+        loadQuestion(idx);
+      }
+      const mod = CELL_MODULES.find((m) => m.id === moduleId);
+      showToast(`Switched to ${mod ? mod.name : moduleId} workspace.`, 'info');
+    }
+
+    function jumpToCurrentCellModule() {
+      selectCellModule(state.activeModuleId);
+    }
+
+    function startFullSequence() {
+      playTone('click');
+      loadQuestion(0);
+      showToast('Started sequential mastery from Question 1 of 40.', 'info');
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. QUESTION ENGINE (MCQ, TRUE/FALSE & INTERACTIVE MATCHING)
+    // -----------------------------------------------------------------------
+    let selectedMcqIndex = null;
+
+    function loadQuestion(index) {
+      if (index < 0) index = QUESTION_BANK.length - 1;
+      if (index >= QUESTION_BANK.length) index = 0;
+
+      state.currentQuestionIndex = index;
+      state.answeredCurrent = false;
+      selectedMcqIndex = null;
+      state.matchingSelections = {};
+
+      const q = QUESTION_BANK[index];
+      applyCellAccent(q.module);
+
+      const formatLabel =
+        q.type === 'MCQ'
+          ? 'Multiple Choice (Compulsory Core)'
+          : q.type === 'TF'
+          ? 'True / False Challenge'
+          : 'Interactive Matching Challenge';
+
+      document.getElementById('qNumberBadge').textContent = `Question ${q.id} of ${QUESTION_BANK.length}`;
+      document.getElementById('qFormatBadge').textContent = formatLabel;
+      document.getElementById('qHotsBadge').textContent = `HOTS: ${q.hots}`;
+
+      const modObj = CELL_MODULES.find((m) => m.id === q.module);
+      document.getElementById('qClinicalTag').textContent = `${modObj ? modObj.name : q.module} • Degree in Nursing`;
+      document.getElementById('qPromptText').textContent = q.prompt;
+
+      const subHint = document.getElementById('qSubHint');
+      if (q.type === 'MATCH') {
+        subHint.textContent = 'Click a Left Item, then click its matching Right Function/Concept (or use the dropdowns). Unlimited retries available.';
+      } else {
+        subHint.textContent = 'Choose the best response below. Unlimited lives (∞) — click Check Answer to view the physiology rationale.';
+      }
+
+      // Reset rationale & retry buttons
+      document.getElementById('rationalePanel').classList.add('hidden');
+      document.getElementById('retryQuestionBtn').classList.add('hidden');
+      document.getElementById('submitAnswerBtn').classList.remove('hidden');
+
+      renderQuestionInteraction(q);
+      renderQuestionPalette();
+      persistSession();
+    }
+
+    function renderQuestionInteraction(q) {
+      const area = document.getElementById('qInteractionArea');
+      area.innerHTML = '';
+
+      if (q.type === 'MCQ' || q.type === 'TF') {
+        q.options.forEach((optText, idx) => {
+          const letter = q.type === 'MCQ' ? String.fromCharCode(65 + idx) : idx === 0 ? 'T' : 'F';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.id = `optBtn_${idx}`;
+          btn.onclick = () => selectOption(idx);
+          btn.className =
+            'w-full text-left p-3.5 sm:p-4 rounded-[14px] border border-slate-200 dark:border-slate-700/80 bg-slate-50/80 dark:bg-slate-800/60 hover:border-slate-400 dark:hover:border-slate-500 transition flex items-start gap-3';
+          btn.innerHTML = `
+            <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100">${letter}</span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed pt-0.5">${optText}</span>
+          `;
+          area.appendChild(btn);
+        });
+      } else if (q.type === 'MATCH') {
+        // Create shuffled right options for matching
+        const rightIndices = q.pairs.map((_, i) => i);
+        // Deterministic shuffle per question ID so options stay consistent on reload
+        rightIndices.sort((a, b) => ((a * 7 + q.id * 3) % 5) - ((b * 7 + q.id * 3) % 5));
+
+        const grid = document.createElement('div');
+        grid.className = 'space-y-3';
+
+        q.pairs.forEach((pair, leftIdx) => {
+          const row = document.createElement('div');
+          row.className =
+            'p-3.5 rounded-[14px] bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 flex flex-col md:flex-row md:items-center justify-between gap-3';
+
+          const leftBadge = document.createElement('div');
+          leftBadge.className = 'font-display font-bold text-xs sm:text-sm text-slate-900 dark:text-white md:w-2/5 flex items-center gap-2';
+          leftBadge.innerHTML = `<span class="w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center accent-badge shrink-0">${leftIdx + 1}</span><span>${pair.left}</span>`;
+
+          const select = document.createElement('select');
+          select.id = `matchSelect_${leftIdx}`;
+          select.onchange = (e) => {
+            state.matchingSelections[leftIdx] = e.target.value === '' ? undefined : Number(e.target.value);
+            playTone('click');
+          };
+          select.className =
+            'md:w-3/5 px-3 py-2 rounded-[12px] text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none';
+
+          const defaultOpt = document.createElement('option');
+          defaultOpt.value = '';
+          defaultOpt.textContent = '-- Select matching function / clinical link --';
+          select.appendChild(defaultOpt);
+
+          rightIndices.forEach((rIdx) => {
+            const opt = document.createElement('option');
+            opt.value = String(rIdx);
+            opt.textContent = q.pairs[rIdx].right;
+            select.appendChild(opt);
+          });
+
+          row.appendChild(leftBadge);
+          row.appendChild(select);
+          grid.appendChild(row);
+        });
+
+        area.appendChild(grid);
+      }
+    }
+
+    function selectOption(idx) {
+      if (state.answeredCurrent) return;
+      playTone('click');
+      selectedMcqIndex = idx;
+      const q = QUESTION_BANK[state.currentQuestionIndex];
+      q.options.forEach((_, i) => {
+        const btn = document.getElementById(`optBtn_${i}`);
+        if (!btn) return;
+        if (i === idx) {
+          btn.style.borderColor = 'var(--cell-accent)';
+          btn.style.backgroundColor = 'var(--cell-accent-soft)';
+        } else {
+          btn.style.borderColor = '';
+          btn.style.backgroundColor = '';
+        }
+      });
+    }
+
+    function evaluateCurrentQuestion() {
+      const q = QUESTION_BANK[state.currentQuestionIndex];
+      state.attemptsCount += 1;
+
+      let isCorrect = false;
+      if (q.type === 'MCQ' || q.type === 'TF') {
+        if (selectedMcqIndex === null) {
+          showToast('Please select an answer option first.', 'warn');
+          return;
+        }
+        isCorrect = selectedMcqIndex === q.correctIndex;
+      } else if (q.type === 'MATCH') {
+        const allSelected = q.pairs.every((_, i) => state.matchingSelections[i] !== undefined);
+        if (!allSelected) {
+          showToast('Please select a match for all 3 items before checking.', 'warn');
+          return;
+        }
+        isCorrect = q.pairs.every((_, i) => state.matchingSelections[i] === i);
+      }
+
+      state.answeredCurrent = true;
+      document.getElementById('submitAnswerBtn').classList.add('hidden');
+      document.getElementById('retryQuestionBtn').classList.remove('hidden');
+
+      const prevRecord = state.correctFirstTryOrSolved[q.id];
+      let earnedPoints = 0;
+
+      if (isCorrect) {
+        playTone('correct');
+        state.streak += 1;
+        if (!prevRecord || !prevRecord.solved) {
+          earnedPoints = q.type === 'MATCH' ? 30 : 25;
+          state.score += earnedPoints;
+          state.correctFirstTryOrSolved[q.id] = {
+            solved: true,
+            points: earnedPoints,
+            attempts: state.attemptsCount
+          };
+        } else {
+          earnedPoints = 0;
+        }
+      } else {
+        playTone('wrong');
+        state.streak = 0;
+        if (!prevRecord) {
+          state.correctFirstTryOrSolved[q.id] = {
+            solved: false,
+            points: 0,
+            attempts: state.attemptsCount
+          };
+        }
+      }
+
+      showRationaleBox(q, isCorrect, earnedPoints);
+      updateStatsUI();
+      renderQuestionPalette();
+      renderNetworkNodes();
+      persistSession();
+    }
+
+    function showRationaleBox(q, isCorrect, earnedPoints) {
+      const panel = document.getElementById('rationalePanel');
+      const icon = document.getElementById('rationaleIcon');
+      const title = document.getElementById('rationaleTitle');
+      const pointsEl = document.getElementById('rationalePoints');
+      const ansEl = document.getElementById('rationaleCorrectAnswer');
+      const expEl = document.getElementById('rationaleExplanation');
+
+      panel.classList.remove('hidden');
+      if (isCorrect) {
+        panel.className =
+          'rounded-[16px] p-4 sm:p-5 border bg-emerald-500/12 border-emerald-500/40 text-emerald-950 dark:text-emerald-100 transition-all';
+        icon.className =
+          'w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm shrink-0 mt-0.5 bg-emerald-500 text-white';
+        icon.textContent = '✓';
+        title.textContent = 'Correct! Clinical & Physiological Mastery Confirmed';
+        pointsEl.textContent = earnedPoints > 0 ? `+${earnedPoints} pts` : 'Already Mastered';
+      } else {
+        panel.className =
+          'rounded-[16px] p-4 sm:p-5 border bg-rose-500/12 border-rose-500/40 text-rose-950 dark:text-rose-100 transition-all';
+        icon.className =
+          'w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm shrink-0 mt-0.5 bg-rose-500 text-white';
+        icon.textContent = '!';
+        title.textContent = 'Review Needed — Unlimited Lives (∞) Active';
+        pointsEl.textContent = '0 pts (Retry Anytime)';
+      }
+
+      ansEl.textContent = `Key Answer: ${q.correctText}`;
+      expEl.textContent = `Rationale: ${q.rationale}`;
+    }
+
+    function retryCurrentQuestion() {
+      playTone('click');
+      loadQuestion(state.currentQuestionIndex);
+    }
+
+    function nextQuestion() {
+      playTone('click');
+      loadQuestion(state.currentQuestionIndex + 1);
+    }
+
+    function prevQuestion() {
+      playTone('click');
+      loadQuestion(state.currentQuestionIndex - 1);
+    }
+
+    function renderQuestionPalette() {
+      const palette = document.getElementById('questionPalette');
+      palette.innerHTML = '';
+
+      QUESTION_BANK.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          playTone('click');
+          loadQuestion(idx);
+        };
+        const isCurrent = idx === state.currentQuestionIndex;
+        const rec = state.correctFirstTryOrSolved[q.id];
+
+        let statusClass = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+        if (rec && rec.solved) {
+          statusClass = 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/50 font-bold';
+        } else if (rec && !rec.solved) {
+          statusClass = 'bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-500/50 font-bold';
+        }
+
+        btn.className = `h-7 rounded-[8px] text-[11px] border transition flex items-center justify-center ${statusClass}`;
+        if (isCurrent) {
+          btn.style.outline = '2px solid var(--cell-accent)';
+          btn.style.outlineOffset = '1px';
+        }
+        btn.textContent = q.id;
+        palette.appendChild(btn);
+      });
+    }
+
+    function updateStatsUI() {
+      const solvedCount = Object.values(state.correctFirstTryOrSolved).filter((r) => r.solved).length;
+      const total = QUESTION_BANK.length;
+      const pct = Math.round((solvedCount / total) * 100);
+      const accuracy = state.attemptsCount > 0 ? Math.round((solvedCount / state.attemptsCount) * 100) : 0;
+
+      document.getElementById('statScore').textContent = state.score;
+      document.getElementById('statSolved').textContent = `${solvedCount}/${total}`;
+      document.getElementById('statAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('statStreak').textContent = `${state.streak}🔥`;
+      document.getElementById('overallProgressLabel').textContent = `${solvedCount} / ${total} Completed (${pct}%)`;
+      document.getElementById('overallProgressBar').style.width = `${pct}%`;
+    }
+
+    function persistSession() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEYS.SESSION,
+          JSON.stringify({
+            currentQuestionIndex: state.currentQuestionIndex,
+            activeModuleId: state.activeModuleId,
+            score: state.score,
+            streak: state.streak,
+            attemptsCount: state.attemptsCount,
+            correctFirstTryOrSolved: state.correctFirstTryOrSolved
+          })
+        );
+      } catch (_) {}
+    }
+
+    function restoreSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.SESSION);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        state.currentQuestionIndex = Number.isInteger(parsed.currentQuestionIndex) ? parsed.currentQuestionIndex : 0;
+        state.activeModuleId = parsed.activeModuleId || 'nucleus';
+        state.score = parsed.score || 0;
+        state.streak = parsed.streak || 0;
+        state.attemptsCount = parsed.attemptsCount || 0;
+        state.correctFirstTryOrSolved = parsed.correctFirstTryOrSolved || {};
+      } catch (_) {}
+    }
+
+    function resetGameSession() {
+      playTone('click');
+      state.score = 0;
+      state.streak = 0;
+      state.attemptsCount = 0;
+      state.correctFirstTryOrSolved = {};
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      updateStatsUI();
+      loadQuestion(0);
+      renderNetworkNodes();
+      showToast('Session reset. Unlimited lives (∞) ready for a fresh run.', 'info');
+    }
+
+    // -----------------------------------------------------------------------
+    // 11. PERSISTENT LOCALSTORAGE LEADERBOARD
+    // -----------------------------------------------------------------------
+    function getLeaderboard() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.LEADERBOARD);
+        if (!raw) return [];
+        const list = JSON.parse(raw);
+        return Array.isArray(list) ? list : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveScoreToLeaderboard() {
+      const input = document.getElementById('playerNameInput');
+      const name = (input.value || '').trim();
+      if (!name) {
+        showToast('Please enter a student name or ID before recording score.', 'warn');
+        return;
+      }
+
+      const solvedCount = Object.values(state.correctFirstTryOrSolved).filter((r) => r.solved).length;
+      const accuracy = state.attemptsCount > 0 ? Math.round((solvedCount / state.attemptsCount) * 100) : 0;
+
+      const entry = {
+        id: Date.now(),
+        name,
+        score: state.score,
+        solved: `${solvedCount}/${QUESTION_BANK.length}`,
+        accuracy: `${accuracy}%`,
+        date: new Date().toLocaleDateString('en-MY', { year: 'numeric', month: 'short', day: 'numeric' })
+      };
+
+      const list = getLeaderboard();
+      list.push(entry);
+      list.sort((a, b) => b.score - a.score || b.id - a.id);
+      localStorage.setItem(STORAGE_KEYS.LEADERBOARD, JSON.stringify(list));
+
+      input.value = '';
+      playTone('correct');
+      renderMiniLeaderboard();
+      renderFullLeaderboard();
+      showToast(`Saved ${entry.name}'s score (${entry.score} pts) to persistent leaderboard!`, 'success');
+    }
+
+    function renderMiniLeaderboard() {
+      const box = document.getElementById('miniLeaderboardPreview');
+      const list = getLeaderboard().slice(0, 3);
+      if (list.length === 0) {
+        box.innerHTML = `<div class="text-xs text-slate-400 italic">No scores recorded yet. Be the first on this device!</div>`;
+        return;
+      }
+      box.innerHTML = list
+        .map(
+          (item, i) => `
+          <div class="flex items-center justify-between text-xs px-3 py-2 rounded-[10px] bg-slate-100/90 dark:bg-slate-800/80">
+            <span class="font-semibold truncate"><span class="font-extrabold mr-1.5" style="color: var(--cell-accent)">#${i + 1}</span>${escapeHtml(item.name)}</span>
+            <span class="font-display font-bold shrink-0 ml-2">${item.score} pts</span>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function renderFullLeaderboard() {
+      const tbody = document.getElementById('fullLeaderboardBody');
+      const list = getLeaderboard();
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="p-6 text-center text-slate-500 dark:text-slate-400">
+              No leaderboard entries saved yet. Play the EduGame and click <strong>Record Score</strong> to save your result.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list
+        .map(
+          (item, idx) => `
+          <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+            <td class="p-3.5 font-display font-extrabold" style="color: var(--cell-accent)">#${idx + 1}</td>
+            <td class="p-3.5 font-semibold text-slate-900 dark:text-white">${escapeHtml(item.name)}</td>
+            <td class="p-3.5 font-display font-bold">${item.score}</td>
+            <td class="p-3.5">${item.solved}</td>
+            <td class="p-3.5">${item.accuracy}</td>
+            <td class="p-3.5 text-slate-500 dark:text-slate-400">${item.date}</td>
+          </tr>
+        `
+        )
+        .join('');
+    }
+
+    function clearLeaderboardConfirm() {
+      localStorage.removeItem(STORAGE_KEYS.LEADERBOARD);
+      renderMiniLeaderboard();
+      renderFullLeaderboard();
+      showToast('Leaderboard records cleared.', 'info');
+    }
+
+    // -----------------------------------------------------------------------
+    // 12. PORTFOLIO RENDERERS: USER TESTING TABLE & 40-QUESTION BANK
+    // -----------------------------------------------------------------------
+    function getTestingRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.TESTING);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEYS.TESTING, JSON.stringify(INITIAL_TESTING_RECORDS));
+          return [...INITIAL_TESTING_RECORDS];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : [...INITIAL_TESTING_RECORDS];
+      } catch (_) {
+        return [...INITIAL_TESTING_RECORDS];
+      }
+    }
+
+    function addUserTestingRecord() {
+      const name = document.getElementById('testerNameInput').value.trim();
+      const usability = document.getElementById('testerUsabilityInput').value;
+      const clarity = document.getElementById('testerClarityInput').value;
+      const comment = document.getElementById('testerCommentInput').value.trim();
+
+      if (!name || !comment) {
+        showToast('Please enter both tester name/ID and observed comment.', 'warn');
+        return;
+      }
+
+      const records = getTestingRecords();
+      records.push({
+        tester: name,
+        usability,
+        clarity,
+        comment,
+        action: 'Logged Record'
+      });
+      localStorage.setItem(STORAGE_KEYS.TESTING, JSON.stringify(records));
+
+      document.getElementById('testerNameInput').value = '';
+      document.getElementById('testerCommentInput').value = '';
+      playTone('correct');
+      renderUserTestingTable();
+      showToast('User testing record appended.', 'success');
+    }
+
+    function renderUserTestingTable() {
+      const tbody = document.getElementById('userTestingTableBody');
+      const records = getTestingRecords();
+
+      tbody.innerHTML = records
+        .map(
+          (r) => `
+          <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+            <td class="p-3.5 font-semibold text-slate-900 dark:text-white">${escapeHtml(r.tester)}</td>
+            <td class="p-3.5 font-display font-bold text-emerald-600 dark:text-emerald-400">${escapeHtml(r.usability)}</td>
+            <td class="p-3.5 font-display font-bold text-sky-600 dark:text-sky-400">${escapeHtml(r.clarity)}</td>
+            <td class="p-3.5 text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(r.comment)}</td>
+            <td class="p-3.5">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-pill text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                ${escapeHtml(r.action)}
+              </span>
+            </td>
+          </tr>
+        `
+        )
+        .join('');
+
+      // Compute average usability & clarity
+      let uSum = 0,
+        cSum = 0;
+      records.forEach((r) => {
+        uSum += parseFloat(String(r.usability).split('/')[0]) || 5;
+        cSum += parseFloat(String(r.clarity).split('/')[0]) || 5;
+      });
+      const count = records.length || 1;
+      document.getElementById('avgUsabilityScore').textContent = `${(uSum / count).toFixed(1)} / 5`;
+      document.getElementById('avgClarityScore').textContent = `${(cSum / count).toFixed(1)} / 5`;
+    }
+
+    function renderQuestionBankList() {
+      const container = document.getElementById('questionBankContainer');
+      const formatFilter = document.getElementById('qBankFormatFilter').value;
+      const query = (document.getElementById('qBankSearchInput').value || '').trim().toLowerCase();
+
+      const filtered = QUESTION_BANK.filter((q) => {
+        const matchFormat = formatFilter === 'ALL' || q.type === formatFilter;
+        const matchText =
+          !query ||
+          q.prompt.toLowerCase().includes(query) ||
+          q.correctText.toLowerCase().includes(query) ||
+          q.rationale.toLowerCase().includes(query) ||
+          q.module.toLowerCase().includes(query);
+        return matchFormat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-xs sm:text-sm text-slate-500">No matching questions found in the 40-question bank.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map(
+          (q) => `
+          <div class="p-4 rounded-[14px] bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-pill text-xs font-extrabold accent-badge">Q${q.id}</span>
+                <span class="px-2.5 py-0.5 rounded-pill text-xs font-semibold bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200">${q.type}</span>
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">HOTS: ${q.hots}</span>
+              </div>
+              <button type="button" onclick="jumpToQuestionFromBank(${q.id - 1})" class="text-xs font-bold underline underline-offset-2" style="color: var(--cell-accent)">
+                Play Q${q.id} →
+              </button>
+            </div>
+            <p class="font-display font-bold text-xs sm:text-sm text-slate-900 dark:text-white">${escapeHtml(q.prompt)}</p>
+            <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Correct Answer: ${escapeHtml(q.correctText)}</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong>Rationale:</strong> ${escapeHtml(q.rationale)}</p>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function jumpToQuestionFromBank(index) {
+      switchPrimaryTab('play');
+      loadQuestion(index);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    // -----------------------------------------------------------------------
+    // 13. INITIALIZATION ON WINDOW LOAD
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      applySavedTheme();
+      restoreSession();
+      applyCellAccent(state.activeModuleId);
+      updateStatsUI();
+      loadQuestion(state.currentQuestionIndex);
+      renderNetworkNodes();
+      renderMiniLeaderboard();
+      renderUserTestingTable();
+      renderQuestionBankList();
+    });
+  </script>
+</body>
+</html>
